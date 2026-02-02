@@ -1,0 +1,135 @@
+{
+    "info": {
+        "_postman_id": "crud-app-api-collection",
+        "name": "CRUD App API",
+        "description": "Task Management CRUD API Collection",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "exporter_id": "19830851"
+    },
+    "item": [
+        {
+            "name": "Tasks",
+            "item": [
+                {
+                    "name": "Get All Tasks",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "http://localhost:8000/api/tasks",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "port": "8000",
+                            "path": ["api", "tasks"]
+                        },
+                        "description": "Retrieve all tasks"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Task",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Learn Eloquent ORM\",\n  \"description\": \"Practice migrations, models, services, and DTOs\",\n  \"priority\": \"high\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:8000/api/tasks",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "port": "8000",
+                            "path": ["api", "tasks"]
+                        },
+                        "description": "Create a new task"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Task",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Master Eloquent ORM\",\n  \"description\": \"Advanced migrations, models, services, and DTOs patterns\",\n  \"priority\": \"medium\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:8000/api/tasks/{{task_id}}",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "port": "8000",
+                            "path": ["api", "tasks", "{{task_id}}"]
+                        },
+                        "description": "Update an existing task. Replace {{task_id}} with the actual task ID."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete Task",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "http://localhost:8000/api/tasks/{{task_id}}",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "port": "8000",
+                            "path": ["api", "tasks", "{{task_id}}"]
+                        },
+                        "description": "Delete a task. Replace {{task_id}} with the actual task ID."
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8000",
+            "type": "string"
+        },
+        {
+            "key": "task_id",
+            "value": "",
+            "type": "string",
+            "description": "Task ID from a previous response (e.g., 2ff3050c-1c34-44dd-8fcb-7dbdcab071a7)"
+        }
+    ]
+}
